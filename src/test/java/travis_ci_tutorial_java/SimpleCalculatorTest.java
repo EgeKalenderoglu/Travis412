@@ -27,4 +27,22 @@ public class SimpleCalculatorTest {
         SimpleCalculator calc = new SimpleCalculator();
         assertEquals(5, calc.divide(10, 2));
     }
+
+    @Test(expected = ArithmeticException.class)
+    public void testDivideByZero() {
+        SimpleCalculator calc = new SimpleCalculator();
+        calc.divide(10, 0);
+    }
+
+    @Test
+    public void testNegativeNumbers() {
+        SimpleCalculator calc = new SimpleCalculator();
+        assertEquals(-6, calc.multiply(-2, 3));
+    }
+
+    @Test
+    public void testMultiplyByZero() {
+        SimpleCalculator calc = new SimpleCalculator();
+        assertEquals(0, calc.multiply(5, 0));
+    }
 }
